@@ -1,0 +1,55 @@
+<div class="form-container">
+  <h1>{{ isEditMode ? 'Edit Todo' : 'Add New Todo' }}</h1>
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  @if (loading && isEditMode) {
+    <p class="loading">Loading...</p>
+  } @else {
+    <form (ngSubmit)="onSubmit()" class="todo-form">
+      <div class="form-group">
+        <label for="title">Title *</label>
+        <input 
+          type="text" 
+          id="title" 
+          [(ngModel)]="todo.title" 
+          name="title"
+          placeholder="Enter todo title"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea 
+          id="description" 
+          [(ngModel)]="todo.description" 
+          name="description"
+          placeholder="Enter description (optional)"
+          rows="4"
+        ></textarea>
+      </div>
+
+      @if (isEditMode) {
+        <div class="form-group checkbox-group">
+          <input 
+            type="checkbox" 
+            id="completed" 
+            [(ngModel)]="todo.completed" 
+            name="completed"
+          />
+          <label for="completed">Mark as completed</label>
+        </div>
+      }
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="loading">
+          {{ isEditMode ? 'Update' : 'Create' }} Todo
+        </button>
+        <a routerLink="/" class="btn btn-cancel">Cancel</a>
+      </div>
+    </form>
+  }
+</div>

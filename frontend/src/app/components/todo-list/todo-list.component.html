@@ -1,0 +1,48 @@
+<div class="todo-list-container">
+  <div class="header">
+    <h1>My Todos</h1>
+    <a routerLink="/add" class="btn btn-primary">+ Add Todo</a>
+  </div>
+
+  <!-- Loading state -->
+  @if (loading) {
+    <p class="loading">Loading todos...</p>
+  }
+
+  <!-- Error state -->
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  <!-- Empty state -->
+  @if (!loading && !error && todos.length === 0) {
+    <p class="empty">No todos yet. Add your first todo!</p>
+  }
+
+  <!-- Todo list -->
+  @if (!loading && todos.length > 0) {
+    <ul class="todo-list">
+      @for (todo of todos; track todo.id) {
+        <li class="todo-item" [class.completed]="todo.completed">
+          <div class="todo-content">
+            <input 
+              type="checkbox" 
+              [checked]="todo.completed" 
+              (change)="toggleComplete(todo)"
+            />
+            <div class="todo-text">
+              <h3>{{ todo.title }}</h3>
+              @if (todo.description) {
+                <p>{{ todo.description }}</p>
+              }
+            </div>
+          </div>
+          <div class="todo-actions">
+            <a [routerLink]="['/edit', todo.id]" class="btn btn-edit">Edit</a>
+            <button (click)="deleteTodo(todo.id!)" class="btn btn-delete">Delete</button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>
